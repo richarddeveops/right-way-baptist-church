@@ -1,0 +1,29 @@
+name: Production build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # The repository currently has no committed lockfile. Generate one in CI
+      # before npm ci so clean installs and the production build are exercised.
+      - name: Generate dependency lock
+        run: npm install --package-lock-only --ignore-scripts
+      - name: Install dependencies
+        run: npm ci
+      - name: Build production bundle
+        run: npm run build
