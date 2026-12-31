@@ -2,6 +2,11 @@ import {useEffect,useRef} from 'react'
 
 const revealGroups=[
   '.section-intro',
+  '.section > .eyebrow',
+  '.section > h2',
+  '.section > p',
+  '.about > div h2',
+  '.about > div h3',
   '.about > div',
   '.ministry-card',
   '.schedule-row',
