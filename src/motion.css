@@ -1,0 +1,52 @@
+/* Sanctuary motion system: compositor-first, restrained and reduced-motion aware. */
+.scroll-progress{position:fixed;inset:0 0 auto;height:2px;z-index:1000;pointer-events:none;background:transparent}
+.scroll-progress span{display:block;width:100%;height:100%;background:linear-gradient(90deg,#b77b20,#f1d18a,#d4942a);transform:scaleX(0);transform-origin:left center;box-shadow:0 0 9px #d4942a66}
+.hero{background-image:none}
+.hero-parallax-bg{position:absolute;inset:-8% 0;z-index:0;background-size:cover;background-position:center 48%;background-repeat:no-repeat;transform:translate3d(0,var(--parallax-y,0px),0) scale(1.08);will-change:transform}
+.hero-shade{z-index:0}
+.hero-inner,.hero-caption{z-index:1}
+.theme{position:relative;isolation:isolate;transform:perspective(1000px) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg));transform-style:preserve-3d;transition:transform .42s cubic-bezier(.2,.8,.2,1),box-shadow .42s}
+.theme:before{content:'';position:absolute;z-index:-1;inset:-16px;border-radius:30px;background:radial-gradient(ellipse at 50% 55%,rgba(224,166,69,.36),rgba(194,128,42,.12) 48%,transparent 74%);filter:blur(18px);opacity:.7;transform:scale(.96);animation:sanctuary-breathe 7s ease-in-out infinite;pointer-events:none}
+.theme-artwork{transform:translateZ(12px);transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+@keyframes sanctuary-breathe{0%,100%{opacity:.48;transform:scale(.94)}50%{opacity:.86;transform:scale(1.06)}}
+.scroll-reveal{opacity:0;transform:translate3d(0,24px,0);transition:opacity .68s cubic-bezier(.2,.8,.2,1),transform .68s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--reveal-index,0)*85ms);will-change:transform,opacity}
+.scroll-reveal.is-visible{opacity:1;transform:translate3d(0,0,0);will-change:auto}
+.ministry-card,.media-card,.leader-grid>article,.cards article,.quarter{transition:transform .38s cubic-bezier(.2,.8,.2,1),box-shadow .38s,border-color .3s}
+@media(hover:hover) and (pointer:fine){
+ .ministry-card:hover,.media-card:hover,.leader-grid>article:hover,.cards article:hover,.quarter:hover{transform:translate3d(0,-5px,0);box-shadow:0 18px 42px #111b2b18}
+}
+.tabs,.days{position:relative;isolation:isolate;display:grid;grid-template-columns:repeat(var(--pill-count,4),minmax(0,1fr));gap:0;padding:4px;border-radius:999px;background:var(--surface,#f1eee8);border:1px solid var(--line,#e7e2da);overflow:hidden}
+.tabs:before,.days:before{content:'';position:absolute;z-index:-1;left:4px;top:4px;bottom:4px;width:calc((100% - 8px)/var(--pill-count,4));border-radius:999px;background:var(--navy,#0f2342);transform:translateX(calc(var(--pill-index,0)*100%));transition:transform .42s cubic-bezier(.22,1,.36,1);box-shadow:0 4px 12px #0f23421c}
+.tabs button,.days button{min-width:0;padding:10px 8px;background:transparent;color:var(--muted,#737b87);border-radius:999px;position:relative;z-index:1;transition:color .28s,transform .2s}
+.tabs button.active{background:transparent;color:#fff;box-shadow:none}
+.days:before{background:#ead7b8;box-shadow:0 4px 12px #9a763322}
+.days button{min-width:0;color:var(--muted,#737b87)}
+.days button.active{background:transparent;color:#14233a}
+.schedule-row{animation:schedule-enter .42s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--row-index,0)*65ms)}
+.schedule-row:nth-child(1){--row-index:0}.schedule-row:nth-child(2){--row-index:1}.schedule-row:nth-child(3){--row-index:2}.schedule-row:nth-child(4){--row-index:3}.schedule-row:nth-child(5){--row-index:4}.schedule-row:nth-child(6){--row-index:5}.schedule-row:nth-child(7){--row-index:6}
+@keyframes schedule-enter{from{opacity:0;transform:translate3d(0,9px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+.btn,.nav-cta,.theme-feature,.calendar-add,.hour-calendar,.growth-toggle,.media-actions button,.media-actions a,.tabs button,.days button{transition:transform .22s cubic-bezier(.2,.8,.2,1),box-shadow .28s,background-color .3s,color .3s,border-color .3s}
+.btn:active,.nav-cta:active,.theme-feature:active,.calendar-add:active,.hour-calendar:active,.growth-toggle:active,.media-actions button:active,.media-actions a:active{transform:scale(.98)}
+.btn,.nav-cta,.theme-feature{position:relative;overflow:hidden}
+.btn:after,.nav-cta:after,.theme-feature:first-child:after{content:'';position:absolute;top:-40%;left:-75%;width:42%;height:180%;transform:skewX(-22deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.28),transparent);transition:left .7s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+@media(hover:hover) and (pointer:fine){.btn:hover,.nav-cta:hover,.theme-feature:hover{transform:translate3d(0,-2px,0);box-shadow:0 10px 24px #101c3026}.btn:hover:after,.nav-cta:hover:after,.theme-feature:first-child:hover:after{left:135%}}
+.visit-modal-backdrop{animation:motion-backdrop-in .28s ease-out both}
+.visit-modal{animation:motion-modal-in .44s cubic-bezier(.2,.9,.25,1.15) both}
+.growth-panel{animation:motion-panel-in .38s cubic-bezier(.2,.8,.2,1) both}
+@keyframes motion-backdrop-in{from{opacity:0}to{opacity:1}}
+@keyframes motion-modal-in{from{opacity:0;transform:translate3d(0,14px,0) scale(.965)}to{opacity:1;transform:translate3d(0,0,0) scale(1)}}
+@keyframes motion-panel-in{from{opacity:0;transform:translate3d(0,12px,0) scale(.985)}to{opacity:1;transform:translate3d(0,0,0) scale(1)}}
+body,.header,.service,.section,.giving,.theme-switch,.ministry-card,.leader-grid>article,.cards article,.quarter,.giving>article,.visit-modal,.growth-panel,.media-card{transition:background-color .3s,color .3s,border-color .3s}
+@media(max-width:700px){
+ .hero-parallax-bg{transform:translate3d(0,calc(var(--parallax-y,0px)*.45),0) scale(1.08)}
+ .theme{transform:none!important}
+ .scroll-reveal{transition-duration:.5s}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+ .scroll-reveal{opacity:1!important;transform:none!important;will-change:auto!important}
+ .hero-parallax-bg{transform:none!important;will-change:auto}
+ .theme,.theme-artwork{transform:none!important}
+ .theme:before{animation:none!important}
+}
