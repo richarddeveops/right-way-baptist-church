@@ -42,3 +42,5 @@ body[data-theme="heritage"]{--surface-card:#fff;--text-primary:#263247;--text-se
 .media-actions .media-share{background:var(--accent-strong);color:#fff;border-color:var(--accent-strong);cursor:pointer}
 @media(max-width:900px){.media-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hour-banner{padding-left:6%;padding-right:6%}}
 @media(max-width:600px){.hour-banner,.growth-heading{align-items:flex-start;flex-direction:column}.hour-calendar{width:100%;justify-content:center}.growth-panel{padding:17px}.growth-habits,.media-grid{grid-template-columns:1fr}.growth-progress>div:first-child{flex-direction:column;gap:5px}}
+
+body[data-theme="night"] .status-card-modal>label{color:var(--text-secondary)}
