@@ -19,7 +19,7 @@ function readGrowth(){
   try{return JSON.parse(localStorage.getItem('rightway-growth-tracker')||'{}')}catch{return {}}
 }
 function downloadReminder(){
-  const now=new Date(),year=now.getUTCFullYear(),month=String(now.getUTCMonth()+1).padStart(2,'0')
+  const now=new Date(),parts=new Intl.DateTimeFormat('en-CA',{timeZone,year:'numeric',month:'2-digit'}).formatToParts(now),year=parts.find(part=>part.type==='year').value,month=parts.find(part=>part.type==='month').value
   const stamp=now.toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'')
   const escape=value=>String(value).replace(/\\/g,'\\\\').replace(/\n/g,'\\n').replace(/,/g,'\\,').replace(/;/g,'\\;')
   let calendar='BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Right Way Baptist Church//Hour of Blessing//EN\r\nCALSCALE:GREGORIAN\r\n'
