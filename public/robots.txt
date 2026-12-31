@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://right-way-baptist-church.vercel.app/sitemap.xml
