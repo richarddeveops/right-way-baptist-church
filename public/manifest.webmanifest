@@ -9,9 +9,9 @@
   "theme_color": "#0F2342",
   "icons": [
     {
-      "src": "/church-logo.jpg",
-      "sizes": "any",
-      "type": "image/jpeg",
+      "src": "/church-logo.svg",
+      "sizes": "192x192 512x512",
+      "type": "image/svg+xml",
       "purpose": "any"
     }
   ]
