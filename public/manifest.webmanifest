@@ -1,0 +1,18 @@
+{
+  "name": "Right Way Baptist Church (Mercy Land)",
+  "short_name": "Right Way Baptist",
+  "description": "Worship, grow and serve with Right Way Baptist Church in Ogbomoso.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#FAF8F5",
+  "theme_color": "#0F2342",
+  "icons": [
+    {
+      "src": "/church-logo.jpg",
+      "sizes": "any",
+      "type": "image/jpeg",
+      "purpose": "any"
+    }
+  ]
+}
